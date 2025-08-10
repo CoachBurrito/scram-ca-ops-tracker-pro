@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SCRAM CA — Daily Ops Tracker</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <script src="config.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="logo.svg" alt="SCRAM of California logo"/>
+      <div>
+        <h1>Daily Ops Tracker</h1>
+        <div class="kv">
+          <span>Org</span><span><strong id="orgName"></strong> <span class="badge" id="orgTag"></span></span>
+          <span>Contact</span><span id="orgContact"></span>
+        </div>
+      </div>
+    </div>
+    <div class="user">
+      <label for="userName">Staff:</label>
+      <input id="userName" type="text" placeholder="Enter your name"/>
+      <button id="saveUserBtn" class="secondary">Save</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Quick Timer</h2>
+      <div class="grid-4">
+        <div>
+          <label for="timerOffice">Office</label>
+          <select id="timerOffice"></select>
+        </div>
+        <div>
+          <label for="timerAgency">Agency</label>
+          <select id="timerAgency"></select>
+        </div>
+        <div>
+          <label for="timerCategory">Category</label>
+          <select id="timerCategory"></select>
+        </div>
+        <div>
+          <label for="timerClient">Client / Case #</label>
+          <input id="timerClient" type="text" placeholder="e.g., SM-12345"/>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="timerLocation">Location</label>
+          <input id="timerLocation" type="text" placeholder="office, field, court, etc."/>
+        </div>
+        <div>
+          <label for="timerNotes">Notes</label>
+          <textarea id="timerNotes" rows="2" placeholder="Short description"></textarea>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <button id="startBtn">Start</button>
+        <button id="stopBtn" class="danger" disabled>Stop</button>
+        <span id="elapsed" class="elapsed">00:00:00</span>
+      </div>
+      <small id="timerStatus" class="muted"></small>
+    </section>
+
+    <section class="card">
+      <h2>Manual Entry</h2>
+      <div class="grid-4">
+        <div><label for="entryDate">Date</label><input id="entryDate" type="date"/></div>
+        <div><label for="startTime">Start</label><input id="startTime" type="time"/></div>
+        <div><label for="endTime">End</label><input id="endTime" type="time"/></div>
+        <div><label for="entryOffice">Office</label><select id="entryOffice"></select></div>
+      </div>
+      <div class="grid-3">
+        <div><label for="entryAgency">Agency</label><select id="entryAgency"></select></div>
+        <div><label for="entryCategory">Category</label><select id="entryCategory"></select></div>
+        <div><label for="entryClient">Client / Case #</label><input id="entryClient" type="text" placeholder="optional"/></div>
+      </div>
+      <div class="grid-2">
+        <div><label for="entryLocation">Location</label><input id="entryLocation" type="text" placeholder="office, field, court, etc."/></div>
+        <div><label for="entryNotes">Notes</label><textarea id="entryNotes" rows="2" placeholder="What did you do?"></textarea></div>
+      </div>
+      <button id="addEntryBtn">Add Entry</button>
+      <small class="muted">Tip: entries are saved locally on this device. Use Export or Sheet Sync for sharing.</small>
+    </section>
+
+    <section class="card">
+      <h2>Today</h2>
+      <div id="todaySummary" class="summary"></div>
+      <table id="entriesTable">
+        <thead>
+          <tr>
+            <th>Date</th><th>Start</th><th>End</th><th>Duration</th><th>Office</th><th>Agency</th><th>Category</th><th>Client</th><th>Location</th><th>Notes</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button id="exportCsvBtn" class="secondary">Export CSV</button>
+        <button id="clearTodayBtn" class="danger-outline">Clear Today</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Reports</h2>
+      <div class="grid-4">
+        <div><label for="fromDate">From</label><input id="fromDate" type="date"/></div>
+        <div><label for="toDate">To</label><input id="toDate" type="date"/></div>
+        <div><label for="reportOffice">Office</label><select id="reportOffice"><option value="">All</option></select></div>
+        <div style="align-self:end;"><button id="runReportBtn">Run Report</button></div>
+      </div>
+      <div id="reportSummary" class="summary"></div>
+      <table id="reportTable">
+        <thead>
+          <tr><th>Date</th><th>Staff</th><th>Office</th><th>Agency</th><th>Start</th><th>End</th><th>Duration</th><th>Category</th><th>Client</th><th>Location</th><th>Notes</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="actions">
+        <button id="exportReportCsvBtn" class="secondary">Export Report CSV</button>
+        <button id="syncNowBtn" class="success">Sync New Entries to Sheet</button>
+      </div>
+      <small class="muted" id="syncStatus"></small>
+    </section>
+
+    <section class="card">
+      <h2>Admin Dashboard</h2>
+      <p class="muted">After you set the Google Sheets webhook in <code>config.js</code>, open <a href="admin.html">admin.html</a> for centralized reporting.</p>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>SCRAM CA · Built for simple, fast tracking.</span>
+    <span id="version"></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
